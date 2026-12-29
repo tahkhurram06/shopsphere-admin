@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import ThemeToggle from '@/components/ThemeToggle';
+import Logo from '@/components/Logo';
 
 export default function TopBar() {
   const { user, logout } = useAuth();
@@ -21,10 +22,7 @@ export default function TopBar() {
     <div className="md:hidden sticky top-0 z-20 bg-white border-b border-gray-200">
       <div className="flex items-center justify-between px-4 py-3">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-gray-900 flex items-center justify-center">
-            <span className="text-white text-xs font-medium">S</span>
-          </div>
-          <span className="font-medium text-gray-900 text-sm">ShopSphere</span>
+          <Logo className="h-9 flex" />
         </div>
 
         <div className="flex items-center gap-2">

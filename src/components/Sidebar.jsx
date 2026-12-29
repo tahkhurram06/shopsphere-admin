@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import ThemeToggle from "@/components/ThemeToggle";
+import Logo from '@/components/Logo';
 
 const navItems = [
   {
@@ -82,10 +83,7 @@ export default function Sidebar() {
     >
       <div className={`flex items-center mb-10 ${collapsed ? 'flex-col gap-3' : 'justify-between'}`}>
         <div className={`flex items-center gap-2.5 ${collapsed ? 'justify-center' : ''}`}>
-          <div className="w-8 h-8 rounded-lg bg-gray-900 flex items-center justify-center shrink-0">
-            <span className="text-white text-sm font-medium">S</span>
-          </div>
-          {!collapsed && <span className="font-medium text-gray-900 whitespace-nowrap">ShopSphere</span>}
+          <Logo mark={collapsed} className="h-10 flex" />
         </div>
         {!collapsed && <ThemeToggle />}
       </div>
